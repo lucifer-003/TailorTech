@@ -6,6 +6,7 @@ const morgan = require('morgan');
 // Import routes
 const authRoutes = require('./routes/auth.routes');
 const healthRoutes = require('./routes/health.routes');
+const customerRoutes = require('./routes/customer.routes');
 
 // Initialize app
 const app = express();
@@ -27,6 +28,7 @@ if (process.env.NODE_ENV !== 'test') {
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/customer', customerRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

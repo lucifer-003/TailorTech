@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 import api from '../services/api';
 
 const AuthContext = createContext();
@@ -74,7 +74,7 @@ export const AuthProvider = ({ children }) => {
                           err.message || 
                           'Signup failed';
       setError(errorMessage);
-      throw new Error(errorMessage);
+      throw new Error(errorMessage, { cause: err });
     }
   };
 
@@ -105,7 +105,7 @@ export const AuthProvider = ({ children }) => {
                           err.message || 
                           'Login failed';
       setError(errorMessage);
-      throw new Error(errorMessage);
+      throw new Error(errorMessage, { cause: err });
     }
   };
 

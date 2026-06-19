@@ -17,6 +17,14 @@
   --error: #EF4444;
 }
 
+.dark {
+  --background: #0F172A;
+  --surface: #111827;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --border: #334155;
+}
+
 /* Base styles */
 body {
   @apply bg-background text-text-primary;
@@ -27,6 +35,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 #root {
   width: 100%;
   min-height: 100vh;
@@ -35,11 +47,11 @@ body {
 /* Custom components */
 @layer components {
   .btn-primary {
-    @apply px-4 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-blue-600 disabled:opacity-50 transition-colors;
   }
 
   .btn-secondary {
-    @apply px-4 py-2 bg-secondary text-white rounded-lg font-semibold hover:bg-orange-600 transition-colors;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-secondary text-white rounded-lg font-semibold hover:bg-orange-600 disabled:opacity-50 transition-colors;
   }
 
   .card {
@@ -47,7 +59,19 @@ body {
   }
 
   .input-field {
-    @apply w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary;
+    @apply w-full px-4 py-2 bg-surface border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary;
+  }
+
+  .label {
+    @apply block text-sm font-semibold text-text-primary mb-2;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-text-primary;
+  }
+
+  .muted {
+    @apply text-text-secondary;
   }
 }
 

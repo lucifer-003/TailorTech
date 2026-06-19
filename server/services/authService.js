@@ -97,6 +97,8 @@ class AuthService {
         user: {
           id: data.user.id,
           email: data.user.email,
+          name: profile?.name,
+          phone: profile?.phone,
         },
         profile,
         session: {
